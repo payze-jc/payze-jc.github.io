@@ -61,4 +61,14 @@ Allow: /
 User-agent: YandexAdditionalBot
 Allow: /
 
+# xAI / Grok (имена из открытого списка ai.robots.txt; xAI своего краулера официально не публикует)
+User-agent: GrokBot
+Allow: /
+
+User-agent: xAI-Grok
+Allow: /
+
+User-agent: GrokAppAndroid
+Allow: /
+
 Sitemap: https://olegpayze.ru/sitemap.xml
