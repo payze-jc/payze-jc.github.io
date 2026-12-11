@@ -403,3 +403,12 @@ h2 {
   .faq-item { padding: 0 16px; border-radius: 16px; }
   .faq-item summary { font-size: 17px; padding: 16px 34px 16px 0; }
 }
+
+/* Expertise: odd number of cards — last card centred in the 2-column grid */
+@media (min-width: 861px) {
+  .cards-2 .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc((100% - 20px) / 2);
+    justify-self: center;
+  }
+}
