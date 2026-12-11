@@ -520,6 +520,56 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .share-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .share-status { font-size: 14px; color: var(--muted); }
 
+
+  /* Floating menu */
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(7, 6, 26, .72);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+    background: linear-gradient(90deg, rgba(31, 111, 208, .0), rgba(31, 111, 208, .55), rgba(109, 63, 224, .55), rgba(109, 63, 224, .0));
+  }
+  .topbar-inner { display: flex; align-items: center; gap: 16px; min-height: 56px; }
+  .topbar-brand { color: var(--text); font-weight: 700; font-size: 17px; letter-spacing: -.01em; white-space: nowrap; margin-right: auto; }
+  .topbar-brand:hover { text-decoration: none; color: var(--accent); }
+  .topbar-nav { display: flex; align-items: center; gap: 6px; }
+  .topbar-list { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .topbar-list a {
+    display: block; padding: 8px 12px; border-radius: 999px;
+    color: var(--muted); font-size: 15px; font-weight: 600; line-height: 1.2; white-space: nowrap;
+  }
+  .topbar-list a:hover { color: var(--text); background: rgba(58, 168, 255, .10); text-decoration: none; }
+  .topbar-list a[aria-current="true"] { color: var(--text); background: linear-gradient(135deg, rgba(31, 111, 208, .38), rgba(109, 63, 224, .38)); }
+  .topbar .lang-switch { position: static; margin-left: 8px; }
+  .topbar-toggle {
+    display: none; align-items: center; justify-content: center;
+    width: 44px; height: 44px; padding: 0; margin-left: 4px;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: rgba(255, 255, 255, .03); color: var(--text); cursor: pointer;
+  }
+  .topbar-toggle:hover { border-color: rgba(58, 168, 255, .6); background: rgba(58, 168, 255, .08); }
+  .topbar-toggle .i-close { display: none; }
+  .topbar-toggle[aria-expanded="true"] .i-open { display: none; }
+  .topbar-toggle[aria-expanded="true"] .i-close { display: block; }
+  .topbar-toggle[aria-expanded="true"] { border-color: rgba(109, 63, 224, .6); background: linear-gradient(135deg, rgba(31, 111, 208, .30), rgba(109, 63, 224, .30)); }
+  .topbar a:focus-visible, .topbar-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  main .section, .hero { scroll-margin-top: 72px; }
+  @media (max-width: 719px) {
+    .topbar-inner { min-height: 52px; flex-wrap: wrap; gap: 0 8px; }
+    .topbar-brand { padding: 12px 0; }
+    .js .topbar-toggle { display: inline-flex; }
+    .topbar-nav { flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 10px; padding: 4px 0 16px; }
+    .topbar-list { flex-direction: column; align-items: stretch; gap: 2px; }
+    .topbar-list a { padding: 12px 14px; font-size: 16px; border-radius: 12px; }
+    .topbar .lang-switch { margin-left: 0; align-self: flex-start; }
+    .js .topbar-nav { display: none; }
+    .js .topbar.is-open .topbar-nav { display: flex; }
+    main .section, .hero { scroll-margin-top: 64px; }
+  }
 </style>
 
   <script type="application/ld+json">
@@ -694,9 +744,15 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   }
   </script>
 </head>
-<body>
+<body id="top">
+  <div class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="topbar-brand" href="#top">Олег Пайзе</a>
+      <button type="button" class="topbar-toggle" id="topbar-toggle" aria-expanded="false" aria-controls="topbar-nav" aria-label="Меню"><svg class="i-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><svg class="i-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
+      <nav class="topbar-nav" id="topbar-nav" aria-label="Разделы сайта"><ul class="topbar-list"><li><a href="#expertise">Экспертиза</a></li><li><a href="#cases">Кейсы</a></li><li><a href="#process">Как работаем</a></li><li><a href="#links">Контакты</a></li></ul><nav class="lang-switch" aria-label="Язык / Language"><span lang="ru" aria-current="page">RU</span><a href="/en/" lang="en" hreflang="en">EN</a></nav></nav>
+    </div>
+  </div>
   <header class="hero">
-    <nav class="lang-switch" aria-label="Язык / Language"><span lang="ru" aria-current="page">RU</span><a href="/en/" lang="en" hreflang="en">EN</a></nav>
     <div class="wrap hero-grid">
       <div class="hero-photo">
         <picture>
@@ -996,6 +1052,74 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
         fallback();
       }
     });
+  })();
+  </script>
+<script>
+  (function () {
+    var bar = document.getElementById('topbar');
+    var toggle = document.getElementById('topbar-toggle');
+    var nav = document.getElementById('topbar-nav');
+    if (!bar || !toggle || !nav) return;
+    var mq = window.matchMedia('(max-width: 719px)');
+    function setOpen(open) {
+      bar.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    toggle.addEventListener('click', function () {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    nav.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('a') : null;
+      if (a && mq.matches) setOpen(false);
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', function (ev) {
+      if (mq.matches && toggle.getAttribute('aria-expanded') === 'true' && !bar.contains(ev.target)) setOpen(false);
+    });
+    var onMq = function () { if (!mq.matches) setOpen(false); };
+    if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
+
+    var links = Array.prototype.slice.call(bar.querySelectorAll('.topbar-list a'));
+    var sections = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); })
+      .filter(function (s) { return !!s; })
+      .sort(function (a, b) { return (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1; });
+    function setActive(id) {
+      links.forEach(function (a) {
+        if (id && a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    function update() {
+      var line = bar.offsetHeight + 80;
+      var current = null;
+      sections.forEach(function (s) {
+        if (s && s.getBoundingClientRect().top <= line) current = s.id;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 && sections[sections.length - 1]) {
+        current = sections[sections.length - 1].id;
+      }
+      setActive(current);
+    }
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; update(); });
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(onScroll, { rootMargin: '-10% 0px -60% 0px', threshold: [0, 0.25, 0.5, 1] });
+      sections.forEach(function (s) { if (s) io.observe(s); });
+      var about = document.getElementById('about');
+      if (about) io.observe(about);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
   })();
   </script>
 </body>
