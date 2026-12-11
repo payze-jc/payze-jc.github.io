@@ -404,3 +404,12 @@ h2 {
   .faq-item { padding: 0 16px; border-radius: 16px; }
   .faq-item summary { font-size: 17px; padding: 16px 34px 16px 0; }
 }
+
+/* Ссылки внутри текста: подчёркивание (доступность, WCAG 1.4.1) */
+main p a, .fullname a { text-decoration: underline; text-decoration-color: rgba(58, 168, 255, .55); text-underline-offset: 3px; }
+main p a:hover, .fullname a:hover { text-decoration-color: currentColor; }
+/* Пункт «Почта» нужен только при включённом JS (адрес собирается скриптом) */
+.js-only { display: none; }
+.js .js-only { display: list-item; }
+/* Видимый фокус с клавиатуры */
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
