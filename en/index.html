@@ -477,7 +477,30 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .lang-switch a:hover { color: var(--text); background: rgba(58, 168, 255, .10); }
 .lang-switch [aria-current="page"] { color: var(--text); background: rgba(58, 168, 255, .18); }
 @media (max-width: 600px) { .lang-switch { top: 10px; right: 12px; } }
-  </style>
+  
+  /* --- section colors --- */
+/* C: тонированные разделы по смыслу */
+  main > .section { position: relative; padding-bottom: 40px; }
+  main > .section::before {
+    content: ""; position: absolute; z-index: -1;
+    top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw;
+  }
+  #expertise::before, #cases::before {
+    background: linear-gradient(180deg, rgba(31, 111, 208, .08), rgba(31, 111, 208, .04));
+    border-top: 1px solid rgba(31, 111, 208, .18);
+    border-bottom: 1px solid rgba(31, 111, 208, .18);
+  }
+  #process::before {
+    background: linear-gradient(180deg, rgba(109, 63, 224, .09), rgba(109, 63, 224, .04));
+    border-top: 1px solid rgba(109, 63, 224, .20);
+    border-bottom: 1px solid rgba(109, 63, 224, .20);
+  }
+  #links::before {
+    background: linear-gradient(120deg, rgba(31, 111, 208, .12), rgba(109, 63, 224, .12));
+    border-top: 1px solid rgba(140, 150, 255, .16);
+  }
+  @media (max-width: 860px) { main > .section { padding-bottom: 32px; } }
+</style>
 
   <script type="application/ld+json">
   {
