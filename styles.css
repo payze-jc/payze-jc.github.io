@@ -156,6 +156,7 @@ h2 {
   font-size: 14px;
 }
 .footer p { margin: 0; }
+.footer .legal-note { margin-top: 8px; font-size: 13px; opacity: .85; }
 
 @media (max-width: 860px) {
   .hero { padding: 48px 0 44px; }
