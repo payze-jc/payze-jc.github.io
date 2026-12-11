@@ -88,11 +88,11 @@ h1 {
 }
 .btn:hover { text-decoration: none; border-color: rgba(58, 168, 255, .6); background: rgba(58, 168, 255, .10); }
 .btn-primary {
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  background: linear-gradient(90deg, #1f6fd0, #6d3fe0);
   border-color: transparent;
   color: #fff;
 }
-.btn-primary:hover { background: linear-gradient(90deg, #55b6ff, #9b72ff); }
+.btn-primary:hover { background: linear-gradient(90deg, #2876d4, #7a4ee6); }
 .btn-secondary {
   background: transparent;
   border-color: rgba(160, 180, 255, .38);
