@@ -89,6 +89,17 @@ h1 {
   color: #fff;
 }
 .btn-primary:hover { background: linear-gradient(90deg, #55b6ff, #9b72ff); }
+.mail-link {
+  align-self: center;
+  padding: 6px 4px;
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(160, 170, 220, .45);
+  text-underline-offset: 4px;
+}
+.mail-link:hover { color: var(--text); text-decoration-color: var(--accent); }
+.cta-note { margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); max-width: 560px; }
 
 /* For whom */
 .for-whom {
@@ -338,6 +349,7 @@ h2 {
   .hero-photo { width: 220px; margin-inline: auto; }
   .lead { margin-inline: auto; }
   .cta { justify-content: center; }
+  .cta-note { margin-inline: auto; }
   .cards { grid-template-columns: 1fr; }
   .links { grid-template-columns: repeat(2, 1fr); }
   .section { padding-top: 48px; }
