@@ -103,7 +103,7 @@
 
 ## About (English)
 
-Oleg Payze is CEO of HTDev and founder of Payze.ru. Together with the HTDev team, he works on business automation and AI agents, trading bots, software development and information security. Incident investigation: team members with formal InfoSec education; incident analysis, preservation of digital evidence, preparing materials for law enforcement.
+Oleg Payze is CEO of HTDev and founder of Payze.ru. Together with the HTDev team, he works on business automation and AI agents, trading bots, software development and information security. Our team includes specialists with formal education in information security. We help investigate incidents, collect and preserve digital evidence, and prepare materials for law enforcement.
 Contact: Telegram @olegpayze (https://t.me/olegpayze). Full English version: https://olegpayze.ru/en/
 
 ## Оговорки
