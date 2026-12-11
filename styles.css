@@ -123,6 +123,7 @@ h2 {
 .card-legal { margin: 0 0 14px; font-size: 15px; color: var(--muted) !important; }
 .card p:last-child { margin-bottom: 0; }
 .card-link { margin-top: 14px; font-weight: 600; }
+.card-team { margin: 12px 0 0; font-size: 14px; color: var(--muted) !important; }
 
 .links {
   list-style: none;
