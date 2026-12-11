@@ -51,6 +51,9 @@
 ### Информационная безопасность
 Помогаем найти, откуда ушла информация. Ставим на экран малозаметную метку: по скриншоту или фотографии экрана видно, с какого компьютера, какой пользователь и когда его видел. Решение работает внутри сети заказчика. Команда: специалисты по информационной безопасности.
 
+### Расследование инцидентов
+В команде есть специалисты с профильным образованием в области информационной безопасности. Помогаем разобраться в инциденте, собрать и сохранить цифровые следы, подготовить материалы для обращения в правоохранительные органы.
+
 ### Нормализация номенклатуры
 Единый справочник позиций поверх 1С: артикулы, синонимы, варианты наименований. Подсказка при вводе заявки с актуальным складским остатком. Исключение дублей номенклатуры и избыточных закупок. Работа параллельно с учётной системой без изменения данных в ней.
 
@@ -100,7 +103,8 @@
 
 ## About (English)
 
-Oleg Payze is CEO of HTDev and founder of Payze.ru. Together with the HTDev team, he works on business automation and AI agents, trading bots, software development and information security. Contact: Telegram @olegpayze (https://t.me/olegpayze).
+Oleg Payze is CEO of HTDev and founder of Payze.ru. Together with the HTDev team, he works on business automation and AI agents, trading bots, software development and information security. Incident investigation: team members with formal InfoSec education; incident analysis, preservation of digital evidence, preparing materials for law enforcement.
+Contact: Telegram @olegpayze (https://t.me/olegpayze). Full English version: https://olegpayze.ru/en/
 
 ## Оговорки
 
