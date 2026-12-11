@@ -49,6 +49,7 @@ a:hover { text-decoration: underline; }
   border-radius: 50%;
   box-shadow: 0 0 0 1px rgba(120, 160, 255, .25), 0 0 60px rgba(58, 120, 255, .35);
 }
+.eyebrow-part { white-space: nowrap; }
 .eyebrow {
   margin: 0 0 10px;
   color: var(--accent);
