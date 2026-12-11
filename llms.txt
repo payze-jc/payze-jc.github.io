@@ -17,7 +17,7 @@
 
 - [Главная страница](https://olegpayze.ru/): о человеке, компании, направлениях работы, кейсах, частых вопросах и контактах.
 - [Подробная версия для ИИ (llms-full.txt)](https://olegpayze.ru/llms-full.txt): полный текст главной страницы в простом виде.
-- [English version](https://olegpayze.ru/en/): the full English version of the homepage, for Google and international visitors.
+- [English version](https://olegpayze.ru/en/): the complete English version of the homepage, for Google and international visitors.
 
 ## Контакты и профили
 
