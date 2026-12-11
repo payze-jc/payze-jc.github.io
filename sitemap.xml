@@ -3,9 +3,12 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://olegpayze.ru/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
     <image:image>
       <image:loc>https://olegpayze.ru/og-image.jpg</image:loc>
+      <image:title>Олег Пайзе, генеральный директор HTDev</image:title>
     </image:image>
   </url>
 </urlset>
