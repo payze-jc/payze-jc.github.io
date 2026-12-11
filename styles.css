@@ -70,6 +70,7 @@ h1 {
 .fullname { margin: 10px 0 0; color: var(--muted); font-size: 18px; }
 .lead { margin: 26px 0 0; font-size: clamp(19px, 2.2vw, 23px); line-height: 1.5; max-width: 620px; }
 .lead a { color: inherit; text-decoration: underline; text-decoration-color: rgba(58, 168, 255, .5); }
+.lead-secondary { margin: 12px 0 0; font-size: clamp(16px, 1.6vw, 18px); line-height: 1.5; max-width: 620px; color: var(--muted); }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .btn {
   display: inline-block;
@@ -88,6 +89,73 @@ h1 {
   color: #fff;
 }
 .btn-primary:hover { background: linear-gradient(90deg, #55b6ff, #9b72ff); }
+
+/* For whom */
+.for-whom {
+  margin-top: 22px;
+  padding: 16px 20px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 14px 14px 0;
+  background: rgba(58, 168, 255, .07);
+}
+.for-whom strong { color: var(--text); }
+
+/* How we work: 4-step flow */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 34px;
+  counter-reset: step;
+}
+.step {
+  position: relative;
+  background: linear-gradient(180deg, var(--card), var(--bg-soft));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 20px 20px;
+}
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 18px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+.step h3 { margin: 14px 0 6px; font-size: 19px; line-height: 1.3; }
+.step p { margin: 0; font-size: 16px; color: #d4d7f2; }
+/* arrows between steps: vertical on mobile/tablet */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -27px;
+  width: 12px;
+  height: 12px;
+  margin-left: -7px;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(45deg);
+}
+@media (min-width: 960px) {
+  .steps { grid-template-columns: repeat(4, 1fr); gap: 30px; }
+  .step:not(:last-child)::after {
+    left: auto;
+    right: -23px;
+    bottom: auto;
+    top: 50%;
+    margin-left: 0;
+    margin-top: -7px;
+    transform: rotate(-45deg);
+  }
+}
 
 /* Sections */
 .section { padding: 64px 0 8px; }
