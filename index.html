@@ -521,55 +521,122 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .share-status { font-size: 14px; color: var(--muted); }
 
 
-  /* Floating menu */
+  /* Floating menu — header in the style of olgapayze.ru, Oleg's palette */
   .topbar {
     position: sticky; top: 0; z-index: 20;
-    background: rgba(7, 6, 26, .72);
-    -webkit-backdrop-filter: saturate(160%) blur(14px);
-    backdrop-filter: saturate(160%) blur(14px);
+    background: rgba(7, 6, 26, .86);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    backdrop-filter: saturate(140%) blur(10px);
     border-bottom: 1px solid var(--line);
   }
-  .topbar::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
-    background: linear-gradient(90deg, rgba(31, 111, 208, .0), rgba(31, 111, 208, .55), rgba(109, 63, 224, .55), rgba(109, 63, 224, .0));
+  .topbar-inner { display: flex; align-items: center; gap: 16px; min-height: 64px; position: relative; }
+  .topbar-brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--text); font-weight: 700; font-size: 18px; letter-spacing: -.01em; white-space: nowrap;
   }
-  .topbar-inner { display: flex; align-items: center; gap: 16px; min-height: 56px; }
-  .topbar-brand { color: var(--text); font-weight: 700; font-size: 17px; letter-spacing: -.01em; white-space: nowrap; margin-right: auto; }
-  .topbar-brand:hover { text-decoration: none; color: var(--accent); }
-  .topbar-nav { display: flex; align-items: center; gap: 6px; }
+  .topbar-brand:hover { text-decoration: none; }
+  .topbar-brand:hover .topbar-brand-name { color: var(--accent); }
+  .topbar-logo {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 12px;
+    background: linear-gradient(135deg, #1f6fd0, #6d3fe0);
+    color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .02em; line-height: 1;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
+  }
+  .topbar-nav { display: flex; align-items: center; }
   .topbar-list { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
   .topbar-list a {
-    display: block; padding: 8px 12px; border-radius: 999px;
-    color: var(--muted); font-size: 15px; font-weight: 600; line-height: 1.2; white-space: nowrap;
+    display: block; padding: 7px 12px; border-radius: 999px;
+    color: var(--muted); font-size: 15px; font-weight: 500; line-height: 1.2; white-space: nowrap;
   }
   .topbar-list a:hover { color: var(--text); background: rgba(58, 168, 255, .10); text-decoration: none; }
-  .topbar-list a[aria-current="true"] { color: var(--text); background: linear-gradient(135deg, rgba(31, 111, 208, .38), rgba(109, 63, 224, .38)); }
-  .topbar .lang-switch { position: static; margin-left: 8px; }
+  .topbar-list a[aria-current="true"] { color: var(--text); font-weight: 600; background: linear-gradient(135deg, rgba(31, 111, 208, .38), rgba(109, 63, 224, .38)); }
+  .topbar .lang-switch {
+    position: static; flex: none; align-items: center; gap: 2px; margin-left: auto; padding: 3px;
+    border: 1px solid rgba(140, 150, 255, .28); background: rgba(255, 255, 255, .03);
+  }
+  .topbar .lang-switch a, .topbar .lang-switch span {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 34px; height: 28px; padding: 0 8px;
+  }
+  .topbar .lang-switch a { color: var(--muted); }
+  .topbar .lang-switch a:hover { color: var(--text); background: rgba(58, 168, 255, .10); text-decoration: none; }
+  .topbar .lang-switch [aria-current="page"] { color: #fff; background: #1f6fd0; }
+  .topbar-share {
+    display: none; flex: none; align-items: center; justify-content: center;
+    width: 40px; height: 40px; padding: 0;
+    border: 1px solid rgba(140, 150, 255, .28); border-radius: 12px;
+    background: rgba(255, 255, 255, .03); color: var(--accent); cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .js .topbar-share { display: inline-flex; }
+  .topbar-share:hover { border-color: rgba(58, 168, 255, .6); background: rgba(58, 168, 255, .08); }
+  .topbar-share svg { display: block; }
   .topbar-toggle {
-    display: none; align-items: center; justify-content: center;
-    width: 44px; height: 44px; padding: 0; margin-left: 4px;
-    border: 1px solid var(--line); border-radius: 12px;
-    background: rgba(255, 255, 255, .03); color: var(--text); cursor: pointer;
+    display: none; flex: none; flex-direction: column; align-items: stretch; justify-content: center; gap: 5px;
+    width: 44px; height: 44px; padding: 10px;
+    border: 1px solid rgba(140, 150, 255, .28); border-radius: 12px;
+    background: rgba(255, 255, 255, .03); cursor: pointer;
   }
+  .topbar-toggle .bar { display: block; height: 2px; border-radius: 2px; background: var(--text); transition: transform .2s, opacity .2s; }
   .topbar-toggle:hover { border-color: rgba(58, 168, 255, .6); background: rgba(58, 168, 255, .08); }
-  .topbar-toggle .i-close { display: none; }
-  .topbar-toggle[aria-expanded="true"] .i-open { display: none; }
-  .topbar-toggle[aria-expanded="true"] .i-close { display: block; }
-  .topbar-toggle[aria-expanded="true"] { border-color: rgba(109, 63, 224, .6); background: linear-gradient(135deg, rgba(31, 111, 208, .30), rgba(109, 63, 224, .30)); }
-  .topbar a:focus-visible, .topbar-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  main .section, .hero { scroll-margin-top: 72px; }
-  @media (max-width: 719px) {
-    .topbar-inner { min-height: 52px; flex-wrap: wrap; gap: 0 8px; }
-    .topbar-brand { padding: 12px 0; }
-    .js .topbar-toggle { display: inline-flex; }
-    .topbar-nav { flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 10px; padding: 4px 0 16px; }
-    .topbar-list { flex-direction: column; align-items: stretch; gap: 2px; }
-    .topbar-list a { padding: 12px 14px; font-size: 16px; border-radius: 12px; }
-    .topbar .lang-switch { margin-left: 0; align-self: flex-start; }
-    .js .topbar-nav { display: none; }
-    .js .topbar.is-open .topbar-nav { display: flex; }
-    main .section, .hero { scroll-margin-top: 64px; }
+  .topbar-toggle[aria-expanded="true"] .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .topbar-toggle[aria-expanded="true"] .bar:nth-child(2) { opacity: 0; }
+  .topbar-toggle[aria-expanded="true"] .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .topbar a:focus-visible, .topbar-toggle:focus-visible, .topbar-share:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .topbar-toast {
+    position: fixed; left: 50%; bottom: 20px; z-index: 40; transform: translateX(-50%);
+    padding: 10px 16px; border-radius: 999px;
+    background: linear-gradient(135deg, #1f6fd0, #6d3fe0); color: #fff;
+    font-size: 15px; font-weight: 600; line-height: 1.3; white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+    opacity: 0; visibility: hidden; transition: opacity .2s; pointer-events: none;
   }
+  .topbar-toast.is-visible { opacity: 1; visibility: visible; }
+  main .section, .hero { scroll-margin-top: 80px; }
+  @media (min-width: 901px) {
+    .topbar-nav { order: 2; margin-left: auto; }
+    .topbar .lang-switch { order: 3; margin-left: 16px; }
+    .topbar-share { order: 4; margin-left: -6px; }
+  }
+  @media (max-width: 900px) {
+    .topbar-inner { min-height: 58px; gap: 8px; }
+    .topbar .lang-switch { margin-left: auto; }
+    .topbar .lang-switch a, .topbar .lang-switch span { height: 34px; min-width: 40px; }
+    .topbar-share { width: 44px; height: 44px; }
+    .js .topbar-toggle { display: inline-flex; }
+    .topbar-nav {
+      position: absolute; top: calc(100% + 1px); left: 0; right: 0;
+      padding: 8px;
+      background: #0b0924;
+      border: 1px solid var(--line); border-top: 0; border-radius: 0 0 16px 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, .45);
+    }
+    .topbar-list { flex-direction: column; align-items: stretch; gap: 2px; width: 100%; }
+    .topbar-list a { padding: 12px 14px; border-radius: 10px; font-size: 17px; color: var(--text); }
+    .js .topbar-nav { display: none; }
+    .js .topbar.is-open .topbar-nav { display: block; }
+    main .section, .hero { scroll-margin-top: 72px; }
+  }
+  @media (min-width: 721px) and (max-width: 900px) {
+    .topbar-nav { left: auto; right: 0; min-width: 260px; }
+  }
+  @media (max-width: 380px) {
+    .topbar-inner.wrap { width: calc(100% - 20px); }
+    .topbar-inner { gap: 6px; }
+    .topbar-brand { gap: 8px; font-size: 17px; }
+  }
+  @media (max-width: 339px) {
+    .topbar-inner.wrap { width: calc(100% - 16px); }
+    .topbar-inner { gap: 5px; }
+    .topbar-brand { gap: 6px; font-size: 16px; }
+    .topbar-logo { width: 30px; height: 30px; border-radius: 10px; font-size: 12px; }
+    .topbar .lang-switch { padding: 2px; }
+    .topbar .lang-switch a, .topbar .lang-switch span { height: 32px; min-width: 32px; padding: 0 5px; }
+    .topbar-share, .topbar-toggle { width: 40px; height: 40px; }
+    .topbar-toggle { padding: 9px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .topbar-toggle .bar, .topbar-toast { transition: none; } }
 </style>
 
   <script type="application/ld+json">
@@ -745,12 +812,15 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   </script>
 </head>
 <body id="top">
-  <div class="topbar" id="topbar">
+<div class="topbar" id="topbar">
     <div class="wrap topbar-inner">
-      <a class="topbar-brand" href="#top">Олег Пайзе</a>
-      <button type="button" class="topbar-toggle" id="topbar-toggle" aria-expanded="false" aria-controls="topbar-nav" aria-label="Меню"><svg class="i-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><svg class="i-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
-      <nav class="topbar-nav" id="topbar-nav" aria-label="Разделы сайта"><ul class="topbar-list"><li><a href="#expertise">Экспертиза</a></li><li><a href="#cases">Кейсы</a></li><li><a href="#process">Как работаем</a></li><li><a href="#links">Контакты</a></li></ul><nav class="lang-switch" aria-label="Язык / Language"><span lang="ru" aria-current="page">RU</span><a href="/en/" lang="en" hreflang="en">EN</a></nav></nav>
+      <a class="topbar-brand" href="#top"><span class="topbar-logo" aria-hidden="true">ОП</span><span class="topbar-brand-name">Олег Пайзе</span></a>
+      <nav class="lang-switch" aria-label="Язык / Language"><span lang="ru" aria-current="page">RU</span><a href="/en/" lang="en" hreflang="en">EN</a></nav>
+      <button type="button" class="topbar-share" id="topbar-share" aria-label="Поделиться страницей" title="Поделиться страницей"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+      <button type="button" class="topbar-toggle" id="topbar-toggle" aria-expanded="false" aria-controls="topbar-nav" aria-label="Меню"><span class="bar" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span></button>
+      <nav class="topbar-nav" id="topbar-nav" aria-label="Разделы сайта"><ul class="topbar-list"><li><a href="#process">Как работаем</a></li><li><a href="#expertise">Экспертиза</a></li><li><a href="#cases">Кейсы</a></li><li><a href="#links">Контакты</a></li></ul></nav>
     </div>
+    <div class="topbar-toast" id="topbar-toast" role="status" aria-live="polite"></div>
   </div>
   <header class="hero">
     <div class="wrap hero-grid">
@@ -1060,7 +1130,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     var toggle = document.getElementById('topbar-toggle');
     var nav = document.getElementById('topbar-nav');
     if (!bar || !toggle || !nav) return;
-    var mq = window.matchMedia('(max-width: 719px)');
+    var mq = window.matchMedia('(max-width: 900px)');
     function setOpen(open) {
       bar.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -1120,6 +1190,36 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     update();
+  })();
+  </script>
+<script>
+  (function () {
+    var btn = document.getElementById('topbar-share');
+    var toast = document.getElementById('topbar-toast');
+    if (!btn || !toast) return;
+    var url = 'https://olegpayze.ru/';
+    var timer;
+    function copied() {
+      toast.textContent = 'Ссылка скопирована';
+      toast.classList.add('is-visible');
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove('is-visible'); toast.textContent = ''; }, 2500);
+    }
+    function fallback() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(copied, function () {});
+      }
+    }
+    btn.addEventListener('click', function () {
+      if (navigator.share) {
+        navigator.share({ title: document.title, text: document.title, url: url }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          fallback();
+        });
+      } else {
+        fallback();
+      }
+    });
   })();
   </script>
 </body>
