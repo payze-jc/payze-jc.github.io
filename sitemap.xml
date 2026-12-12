@@ -28,4 +28,22 @@
       <image:title>Oleg Payze, CEO of HTDev</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://olegpayze.ru/privacy.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://olegpayze.ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://olegpayze.ru/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://olegpayze.ru/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://olegpayze.ru/en/privacy.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://olegpayze.ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://olegpayze.ru/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://olegpayze.ru/privacy.html"/>
+  </url>
 </urlset>
