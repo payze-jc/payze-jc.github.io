@@ -46,4 +46,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://olegpayze.ru/en/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://olegpayze.ru/privacy.html"/>
   </url>
+  <url>
+    <loc>https://olegpayze.ru/digital-profile/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://olegpayze.ru/olga-top.webp</image:loc>
+    </image:image>
+  </url>
 </urlset>
