@@ -35,5 +35,23 @@ a.btn{display:inline-flex;align-items:center;padding:12px 20px;border-radius:999
     <a class="btn" href="https://olegpayze.ru/">На главную</a>
   </div>
 </main>
+
+<script>
+(function(){
+  var path = location.pathname;
+  if (path === "/en" || path.indexOf("/en/") === 0) {
+    document.documentElement.lang = "en";
+    document.title = 'Page not found — Oleg Payze';
+    var h = document.querySelector("h1");
+    var p = document.querySelector("p");
+    var a = document.querySelector("a.btn");
+    var img = document.querySelector("img");
+    if (h) h.textContent = 'Page not found';
+    if (p) p.textContent = 'This address is not on the site. Go back to the home page.';
+    if (a) { a.textContent = 'Home'; a.href = 'https://olegpayze.ru/en/'; }
+    if (img) img.alt = 'Oleg Payze';
+  }
+})();
+</script>
 </body>
 </html>
